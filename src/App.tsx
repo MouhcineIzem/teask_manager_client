@@ -6,7 +6,6 @@ import { useAuthStore } from "./store/authStore.ts";
 import ProtectedRoute from "./components/auth/ProtectedRoute.tsx";
 import LoginPage from "./pages/LoginPage.tsx";
 import RegisterPage from "./pages/RegisterPage.tsx";
-import HomePage from "./pages/HomePage.tsx";
 import BoardPage from "./pages/BoardPage.tsx";
 import ProjectsPage from "./pages/ProjectsPage.tsx";
 import './App.css';
