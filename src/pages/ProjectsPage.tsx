@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Plus } from 'lucide-react';
+import {FolderPlus, Plus} from 'lucide-react';
 import { projectService } from '../services/project.service';
 import { useAuthStore } from '../store/authStore.ts';
 import ProjectCard from '../components/project/ProjectCard';
 import CreateProjectDialog from '../components/project/CreateProjectDialog';
 import Button from '../components/ui/Button';
+import EmptyState from "../components/ui/EmptyState.tsx";
 
 export default function ProjectsPage() {
     const [createDialogOpen, setCreateDialogOpen] = useState(false);
@@ -68,19 +69,17 @@ export default function ProjectsPage() {
                     </div>
                 ) : (
                     <div className="text-center py-12">
-                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 mb-4">
-                            <Plus className="w-8 h-8 text-gray-400" />
-                        </div>
-                        <h3 className="text-lg font-medium text-gray-900 mb-2">
-                            Aucun projet
-                        </h3>
-                        <p className="text-gray-600 mb-6">
-                            Commencez par créer votre premier projet
-                        </p>
-                        <Button onClick={() => setCreateDialogOpen(true)}>
-                            <Plus className="w-4 h-4 mr-2" />
-                            Créer un projet
-                        </Button>
+                        {projects && projects.length === 0 && (
+                            <EmptyState
+                                icon={FolderPlus}
+                                title="Aucun project"
+                                description="Commencez par créer votre premier projet pour organiser vos taches"
+                                action={{
+                                    label: 'Créer un projet',
+                                    onClick: () => setCreateDialogOpen(true),
+                                }}
+                            />
+                        )}
                     </div>
                 )}
             </main>
